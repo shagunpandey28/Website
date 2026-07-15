@@ -844,9 +844,7 @@
         </div>
     </section>
     
-    <!-- ==========================================
-    PARALLAX SECTION
-    ========================================== -->
+    <!-- // PARALLAX SECTION-->
     <section class="parallax-section animate-on-scroll">
         <div class="container content">
             <h2>Let's Build Something Amazing</h2>
@@ -855,9 +853,7 @@
         </div>
     </section>
     
-    <!-- ==========================================
-    THREE-COLUMN WITH PLUS ICON POPUPS
-    ========================================== -->
+    <!-- THREE-COLUMN WITH PLUS ICON POPUPS -->
     <section class="popup-cards animate-on-scroll">
         <div class="container">
             <h2 class="section-title">Why Choose Us</h2>
@@ -1082,9 +1078,9 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     
     <script>
-        // ==========================================
+
         // 1. HERO SLIDER (Swiper)
-        // ==========================================
+
         const heroSwiper = new Swiper('.hero-slider', {
             loop: true,
             autoplay: {
@@ -1101,9 +1097,9 @@
             }
         });
         
-        // ==========================================
+
         // 2. CUSTOM SLIDER WITH ARROWS (Swiper)
-        // ==========================================
+
         const customSwiper = new Swiper('.custom-slider', {
             slidesPerView: 1,
             spaceBetween: 30,
@@ -1122,9 +1118,9 @@
             }
         });
         
-        // ==========================================
+
         // 3. ACCORDION (First item open)
-        // ==========================================
+
         function toggleAccordion(header) {
             const item = header.parentElement;
             const isActive = item.classList.contains('active');
@@ -1140,9 +1136,9 @@
             }
         }
         
-        // ==========================================
+
         // 4. TABBER
-        // ==========================================
+
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', function() {
                 // Remove active from all buttons and tabs
@@ -1158,9 +1154,9 @@
             });
         });
         
-        // ==========================================
+
         // 5. POPUP / MODAL
-        // ==========================================
+
         function openModal(id) {
             document.getElementById(id).classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -1181,16 +1177,16 @@
             });
         });
         
-        // ==========================================
+
         // 6. MOBILE HAMBURGER MENU
-        // ==========================================
+
         function toggleMenu() {
             document.getElementById('mainNav').classList.toggle('open');
         }
         
-        // ==========================================
+
         // 7. SCROLL ANIMATIONS (Intersection Observer)
-        // ==========================================
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1206,9 +1202,9 @@
             observer.observe(el);
         });
         
-        // ==========================================
+
         // 8. SMOOTH SCROLL NAVIGATION
-        // ==========================================
+
         document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
