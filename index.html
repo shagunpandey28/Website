@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development Task - Complete Page</title>
+    
+    <!-- Swiper.js CSS (for sliders) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        /* ============================================
+                   RESET & BASE STYLES
+                   ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ============================================
+                   SECTION TITLES
+                   ============================================ */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #1a1a2e;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #e94560;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        /* ============================================
+                   ANIMATION CLASSES (Scroll Triggered)
+                   ============================================ */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .animate-on-scroll.delay-1 { transition-delay: 0.1s; }
+        .animate-on-scroll.delay-2 { transition-delay: 0.2s; }
+        .animate-on-scroll.delay-3 { transition-delay: 0.3s; }
+        .animate-on-scroll.delay-4 { transition-delay: 0.4s; }
+        
+        /* ============================================
+                   HEADER
+                   ============================================ */
+        header {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e94560;
+        }
+        
+        .logo span {
+            color: #fff;
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #e94560;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #e94560;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #1a1a2e;
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 10px 0;
+            top: 30px;
+            left: 0;
+        }
+        
+        .dropdown-content a {
+            display: block;
+            padding: 8px 20px;
+            color: #fff;
+        }
+        
+        .dropdown-content a:hover {
+            background: #e94560;
+            color: #fff;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #fff;
+        }
+        
+        /* ============================================
+                   HERO SLIDER (Swiper)
+                   ============================================ */
+        .hero-slider {
+            width: 100%;
+            height: 600px;
+        }
+        
+        .hero-slider .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-slider .swiper-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-slider .slide-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+        
+        .hero-slider .slide-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-slider .slide-content p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Hero Slide Backgrounds */
+        .slide-1 { background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200'); }
+        .slide-2 { background-image: url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200'); }
+        .slide-3 { background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200'); }
+        .slide-4 { background-image: url('https://images.unsplash.com/photo-1497366412874-3415097a6e2b?w=1200'); }
+        
+        /* ============================================
+                   THREE-COLUMN BOX (Images + Content)
+                   ============================================ */
+        .three-col-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .col-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        
+        .col-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .col-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .col-card .card-body {
+            padding: 25px;
+        }
+        
+        .col-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+        
+        .col-card p {
+            color: #666;
+        }
+        
+        /* ============================================
+                   PARALLAX SECTION
+                   ============================================ */
+        .parallax-section {
+            background-image: url('https://images.unsplash.com/photo-1497366855926-0b6f8bafb2a4?w=1200');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0;
+            position: relative;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .parallax-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+        
+        .parallax-section .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .parallax-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .parallax-section p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .parallax-section .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #e94560;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .parallax-section .btn:hover {
+            background: #c73652;
+            transform: scale(1.05);
+        }
+        
+        /* ============================================
+                   PLUS ICON POPUP CARDS
+                   ============================================ */
+        .popup-cards .three-col-grid .col-card {
+            cursor: default;
+        }
+        
+        .popup-trigger {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            background: #e94560;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        .popup-trigger:hover {
+            transform: rotate(90deg);
+            background: #c73652;
+        }
+        
+        /* Modal/Popup */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: #e94560;
+        }
+        
+        .modal-box h3 {
+            font-size: 1.8rem;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+        
+        .modal-box p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* ============================================
+                   ACCORDION
+                   ============================================ */
+        .accordion-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            padding: 20px 25px;
+            background: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background: #e9ecef;
+        }
+        
+        .accordion-header h3 {
+            font-size: 1.2rem;
+            color: #1a1a2e;
+        }
+        
+        .accordion-header .icon {
+            font-size: 1.4rem;
+            transition: transform 0.3s;
+        }
+        
+        .accordion-item.active .accordion-header .icon {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 25px;
+        }
+        
+        .accordion-item.active .accordion-body {
+            max-height: 300px;
+            padding: 20px 25px;
+        }
+        
+        .accordion-body p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* ============================================
+                   SLIDER WITH CUSTOM ARROWS (Swiper)
+                   ============================================ */
+        .custom-slider-wrapper {
+            position: relative;
+            padding: 0 50px;
+        }
+        
+        .custom-slider-wrapper .swiper-slide {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .custom-slider-wrapper .swiper-slide h3 {
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        
+        .custom-slider-wrapper .swiper-slide p {
+            color: #666;
+        }
+        
+        /* Custom Navigation Arrows */
+        .swiper-button-custom {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .swiper-button-custom:hover {
+            background: #e94560;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .swiper-button-prev-custom {
+            left: -20px;
+        }
+        
+        .swiper-button-next-custom {
+            right: -20px;
+        }
+        
+        /* ============================================
+                   TABBER SECTION
+                   ============================================ */
+        .tabs-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 5px;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 30px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: #666;
+            position: relative;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .tab-btn:hover {
+            color: #1a1a2e;
+        }
+        
+        .tab-btn.active {
+            color: #e94560;
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #e94560;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px 0;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-content h3 {
+            font-size: 1.8rem;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+        
+        .tab-content p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* ============================================
+                   FOOTER
+                   ============================================ */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        footer p {
+            margin: 5px 0;
+            color: #aaa;
+        }
+        
+        footer .socials {
+            margin-top: 15px;
+        }
+        
+        footer .socials a {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 1.4rem;
+            transition: color 0.3s;
+        }
+        
+        footer .socials a:hover {
+            color: #e94560;
+        }
+        
+        /* ============================================
+                   RESPONSIVE BREAKPOINTS
+                   ============================================ */
+        @media (max-width: 1024px) {
+            .three-col-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding: 20px 0;
+                gap: 15px;
+            }
+            
+            nav.open {
+                display: flex;
+            }
+            
+            .dropdown-content {
+                position: static;
+                background: #2a2a4e;
+            }
+            
+            .hero-slider {
+                height: 400px;
+            }
+            
+            .hero-slider .slide-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .parallax-section h2 {
+                font-size: 2.5rem;
+            }
+            
+            .custom-slider-wrapper {
+                padding: 0 30px;
+            }
+            
+            .swiper-button-prev-custom {
+                left: -10px;
+                width: 40px;
+                height: 40px;
+            }
+            
+            .swiper-button-next-custom {
+                right: -10px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .three-col-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-slider {
+                height: 300px;
+            }
+            
+            .hero-slider .slide-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-slider .slide-content p {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+            
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ==========================================
+    HEADER
+    ========================================== -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Dev<span>Task</span></div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="mainNav">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <div class="dropdown">
+                    <a href="#">Products <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Web Design</a>
+                        <a href="#">Development</a>
+                        <a href="#">Marketing</a>
+                        <a href="#">Consulting</a>
+                    </div>
+                </div>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- ==========================================
+    HERO SLIDER
+    ========================================== -->
+    <section id="home" style="padding: 0;">
+        <div class="hero-slider swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide slide-1">
+                    <div class="slide-content">
+                        <h1>Welcome to Our Platform</h1>
+                        <p>Innovative solutions for modern businesses</p>
+                    </div>
+                </div>
+                <div class="swiper-slide slide-2">
+                    <div class="slide-content">
+                        <h1>Creative Design</h1>
+                        <p>Beautiful, user-centric interfaces</p>
+                    </div>
+                </div>
+                <div class="swiper-slide slide-3">
+                    <div class="slide-content">
+                        <h1>Powerful Development</h1>
+                        <p>Robust and scalable applications</p>
+                    </div>
+                </div>
+                <div class="swiper-slide slide-4">
+                    <div class="slide-content">
+                        <h1>Digital Success</h1>
+                        <p>Transforming ideas into reality</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+    
+    <!-- ==========================================
+    THREE-COLUMN BOX (Images + Content)
+    ========================================== -->
+    <section id="services" class="animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="three-col-grid">
+                <div class="col-card animate-on-scroll delay-1">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" alt="Web Design">
+                    <div class="card-body">
+                        <h3>Web Design</h3>
+                        <p>Beautiful, responsive designs that engage your audience and drive conversions.</p>
+                    </div>
+                </div>
+                <div class="col-card animate-on-scroll delay-2">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600" alt="Development">
+                    <div class="card-body">
+                        <h3>Development</h3>
+                        <p>Custom web applications built with modern technologies and best practices.</p>
+                    </div>
+                </div>
+                <div class="col-card animate-on-scroll delay-3">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600" alt="Marketing">
+                    <div class="card-body">
+                        <h3>Digital Marketing</h3>
+                        <p>Strategic marketing solutions to grow your brand and reach your target audience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==========================================
+    PARALLAX SECTION
+    ========================================== -->
+    <section class="parallax-section animate-on-scroll">
+        <div class="container content">
+            <h2>Let's Build Something Amazing</h2>
+            <p>We combine creativity with technology to deliver exceptional results for our clients worldwide.</p>
+            <a href="#" class="btn">Get Started</a>
+        </div>
+    </section>
+    
+    <!-- ==========================================
+    THREE-COLUMN WITH PLUS ICON POPUPS
+    ========================================== -->
+    <section class="popup-cards animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us</h2>
+            <div class="three-col-grid">
+                <div class="col-card animate-on-scroll delay-1">
+                    <div class="card-body">
+                        <h3>Expert Team</h3>
+                        <p>Our team consists of industry experts with years of experience.</p>
+                        <div class="popup-trigger" onclick="openModal('modal1')">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-card animate-on-scroll delay-2">
+                    <div class="card-body">
+                        <h3>Quality Assurance</h3>
+                        <p>We ensure every project meets the highest quality standards.</p>
+                        <div class="popup-trigger" onclick="openModal('modal2')">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-card animate-on-scroll delay-3">
+                    <div class="card-body">
+                        <h3>24/7 Support</h3>
+                        <p>Our support team is available around the clock to assist you.</p>
+                        <div class="popup-trigger" onclick="openModal('modal3')">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==========================================
+    MODALS (Popup Content)
+    ========================================== -->
+    <div class="modal-overlay" id="modal1">
+        <div class="modal-box">
+            <span class="modal-close" onclick="closeModal('modal1')">&times;</span>
+            <h3>Expert Team</h3>
+            <p>Our team brings together over 50 years of combined experience in web development, design, and digital marketing. Each member is hand-picked for their expertise and passion for innovation.</p>
+            <br>
+            <p>We continuously invest in learning and development to stay ahead of industry trends.</p>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="modal2">
+        <div class="modal-box">
+            <span class="modal-close" onclick="closeModal('modal2')">&times;</span>
+            <h3>Quality Assurance</h3>
+            <p>Quality is at the heart of everything we do. Our rigorous testing process ensures that every deliverable meets and exceeds client expectations.</p>
+            <br>
+            <p>We use automated and manual testing methodologies to guarantee reliability and performance.</p>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="modal3">
+        <div class="modal-box">
+            <span class="modal-close" onclick="closeModal('modal3')">&times;</span>
+            <h3>24/7 Support</h3>
+            <p>We believe in building lasting relationships with our clients. Our support team is available 24/7 to address any questions or concerns you may have.</p>
+            <br>
+            <p>Whether it's a technical issue or a simple question, we're here to help at any time.</p>
+        </div>
+    </div>
+    
+    <!-- ==========================================
+    ACCORDION SECTION
+    ========================================== -->
+    <section class="animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="accordion">
+                <div class="accordion-item active">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>What services do you offer?</h3>
+                        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-body">
+                        <p>We offer a comprehensive range of digital services including web design and development, mobile app development, digital marketing, SEO, content creation, and consulting services. We tailor our solutions to meet the unique needs of each client.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>How long does a project take?</h3>
+                        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-body">
+                        <p>Project timelines vary based on complexity and scope. A typical website project takes 4-8 weeks, while more complex applications may take 3-6 months. We provide detailed timelines during the planning phase.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>What is your pricing model?</h3>
+                        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-body">
+                        <p>We offer flexible pricing models including fixed-price projects, hourly rates, and retainer agreements. We work with you to find a solution that fits your budget and project requirements.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Do you provide ongoing support?</h3>
+                        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-body">
+                        <p>Yes! We provide ongoing maintenance and support for all our projects. Our support packages include regular updates, security monitoring, performance optimization, and priority assistance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==========================================
+    SLIDER WITH CUSTOM ARROWS
+    ========================================== -->
+    <section class="animate-on-scroll" style="background: #f5f6fa;">
+        <div class="container">
+            <h2 class="section-title">Testimonials</h2>
+            <div class="custom-slider-wrapper">
+                <div class="swiper custom-slider">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <h3>⭐ 5.0</h3>
+                            <p>"Working with this team was an absolute pleasure. They understood our vision and delivered beyond our expectations. Highly recommended!"</p>
+                            <br>
+                            <strong>- Sarah Johnson, CEO</strong>
+                        </div>
+                        <div class="swiper-slide">
+                            <h3>⭐ 5.0</h3>
+                            <p>"Professional, creative, and reliable. The development team went above and beyond to ensure our platform was perfect. Thank you!"</p>
+                            <br>
+                            <strong>- Mike Chen, CTO</strong>
+                        </div>
+                        <div class="swiper-slide">
+                            <h3>⭐ 5.0</h3>
+                            <p>"The best digital agency we've ever worked with. Their attention to detail and commitment to quality is unmatched in the industry."</p>
+                            <br>
+                            <strong>- Emily Davis, Founder</strong>
+                        </div>
+                    </div>
+                </div>
+                <button class="swiper-button-custom swiper-button-prev-custom">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="swiper-button-custom swiper-button-next-custom">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==========================================
+    TABBER SECTION
+    ========================================== -->
+    <section class="animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Our Process</h2>
+            <div class="tabs-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="tab1">Discovery</button>
+                    <button class="tab-btn" data-tab="tab2">Design</button>
+                    <button class="tab-btn" data-tab="tab3">Development</button>
+                    <button class="tab-btn" data-tab="tab4">Launch</button>
+                </div>
+                
+                <div class="tab-content active" id="tab1">
+                    <h3>Discovery Phase</h3>
+                    <p>We begin by understanding your business goals, target audience, and project requirements. This phase includes stakeholder interviews, competitor analysis, and defining clear objectives for the project.</p>
+                    <br>
+                    <p>We create a detailed project roadmap that outlines deliverables, timelines, and key milestones to ensure alignment from the start.</p>
+                </div>
+                
+                <div class="tab-content" id="tab2">
+                    <h3>Design Phase</h3>
+                    <p>Our designers create wireframes and visual mockups that bring your vision to life. We focus on user experience, brand consistency, and intuitive interfaces.</p>
+                    <br>
+                    <p>You'll receive interactive prototypes to review and provide feedback before we move to development.</p>
+                </div>
+                
+                <div class="tab-content" id="tab3">
+                    <h3>Development Phase</h3>
+                    <p>Our developers build your project using modern technologies and best practices. We follow agile methodologies, delivering regular updates and demo versions throughout the process.</p>
+                    <br>
+                    <p>Quality assurance and testing are integrated throughout the development cycle to ensure reliability and performance.</p>
+                </div>
+                
+                <div class="tab-content" id="tab4">
+                    <h3>Launch Phase</h3>
+                    <p>We deploy your project to production, perform final testing, and ensure everything is functioning perfectly. Our team provides training and documentation for your staff.</p>
+                    <br>
+                    <p>Post-launch, we offer ongoing support and optimization to ensure your continued success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==========================================
+    FOOTER
+    ========================================== -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="font-size: 2rem; margin-bottom: 10px;">Dev<span style="color: #e94560;">Task</span></div>
+            <p>&copy; 2026 DevTask. All rights reserved.</p>
+            <p>Built with ❤️ for the development task</p>
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ==========================================
+    SCRIPTS
+    ========================================== -->
+    
+    <!-- Swiper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script>
+        // ==========================================
+        // 1. HERO SLIDER (Swiper)
+        // ==========================================
+        const heroSwiper = new Swiper('.hero-slider', {
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            }
+        });
+        
+        // ==========================================
+        // 2. CUSTOM SLIDER WITH ARROWS (Swiper)
+        // ==========================================
+        const customSwiper = new Swiper('.custom-slider', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            navigation: {
+                prevEl: '.swiper-button-prev-custom',
+                nextEl: '.swiper-button-next-custom',
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                }
+            }
+        });
+        
+        // ==========================================
+        // 3. ACCORDION (First item open)
+        // ==========================================
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all items
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // If it wasn't active, open it
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+        
+        // ==========================================
+        // 4. TABBER
+        // ==========================================
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active from all buttons and tabs
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Activate clicked button
+                this.classList.add('active');
+                
+                // Show corresponding tab content
+                const tabId = this.dataset.tab;
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // ==========================================
+        // 5. POPUP / MODAL
+        // ==========================================
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal on background click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+        
+        // ==========================================
+        // 6. MOBILE HAMBURGER MENU
+        // ==========================================
+        function toggleMenu() {
+            document.getElementById('mainNav').classList.toggle('open');
+        }
+        
+        // ==========================================
+        // 7. SCROLL ANIMATIONS (Intersection Observer)
+        // ==========================================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ==========================================
+        // 8. SMOOTH SCROLL NAVIGATION
+        // ==========================================
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    // Close mobile menu
+                    document.getElementById('mainNav').classList.remove('open');
+                }
+            });
+        });
+        
+        console.log('✅ All features loaded successfully!');
+        console.log('📋 Features: Hero Slider, 3-Column Box, Parallax, Popups, Accordion, Custom Slider, Tabber');
+        console.log('🎨 Animations & Responsive Design Active');
+    </script>
+    
+</body>
+</html>
